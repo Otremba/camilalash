@@ -405,8 +405,8 @@
     ];
     // Mesmo horário padrão da planilha (aba Horários / Datas especiais)
     const HOURS = { 2: [1050, 1230, 1], 3: [600, 780, 1], 5: [540, 1140, 2], 6: [480, 840, 2] }; // [abre, fecha, vagas]
-    const SPECIAL = { '2026-12-24': [540, 720, 1] };
-    const rule = (date) => SPECIAL[date] || HOURS[parseDate(date).getDay()] || null;
+    const SPECIAL = { '2026-12-24': [540, 720, 1], '2026-12-25': null }; // null = fechado
+    const rule = (date) => (date in SPECIAL ? SPECIAL[date] : HOURS[parseDate(date).getDay()] || null);
     const booked = {};
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };

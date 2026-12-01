@@ -59,6 +59,7 @@ function setup() {
     ['Data', 'Aberto', 'Abre', 'Fecha', 'Vagas no dia', 'Observação'],
     [
       ['2026-12-24', 'Sim', '09:00', '12:00', 1, 'Véspera de Natal: só de manhã'],
+      ['2026-12-25', 'Não', '', '', '', 'Natal: fechado'],
     ], ['A:A', 'C:D']);
 
   createSheet_(ss, SHEET.BLOCKS,
